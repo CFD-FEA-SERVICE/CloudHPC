@@ -116,7 +116,10 @@ def generate_GUI():
             break
 
     for i in range(len(XML_representation)):
-        if is_multiple and XML_representation[i]["indent"] == multiple_start_indent:
+        # close the multiple at the first element at the same OR a smaller indent
+        # ("==" missed a multiple that is the last entry of a tab: it was closed
+        #  inside the next tab and add_default_multiples_to_data raised KeyError)
+        if is_multiple and XML_representation[i]["indent"] <= multiple_start_indent:
             add_default_multiples_to_data(current_tab_frame.frame_name, current_multiple_name)
             # ── Visual separator: marks the end of this "multiple" block ───
             if multiple_render_frame is not None:

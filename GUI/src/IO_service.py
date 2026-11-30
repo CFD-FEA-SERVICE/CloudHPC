@@ -500,7 +500,11 @@ def rename_multi_no_specifyname(original_name, multi_object):
    else:
       #Nella gestione dei multi togliamo la chiave (base_name) che è stata inserita in precedenza
       #new_name = original_name
-      new_name = original_name.replace( "_" + base_name , '')
+      # strip only the trailing "_<base_name>" added in prepare_data:
+      # replace() would also cut it inside the group name ("wall_ref" in the
+      # "ref" multiple would be exported as "wall")
+      suffix = "_" + base_name
+      new_name = original_name[:-len(suffix)] if original_name.endswith(suffix) else original_name
    return original_name, new_name
 
 ### IMPORT ###

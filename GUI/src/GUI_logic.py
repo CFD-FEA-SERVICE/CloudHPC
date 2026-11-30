@@ -123,8 +123,16 @@ def update_multiple_visual_data(frame, sub_frame, qt_string_map, multiple_name, 
                                     if w.property("cad_groups_only"):
                                         # This combo must ONLY ever list CAD
                                         # group names — never inject a layer
-                                        # name like "patch_1" into it. Leave
-                                        # the current selection as is.
+                                        # name like "patch_1" into it. Keep
+                                        # the current selection and give it
+                                        # to the layer: what the user sees is
+                                        # what gets exported (otherwise a new
+                                        # layer left on the first group would
+                                        # be exported as "patch_1").
+                                        shown = w.currentText()
+                                        if shown and not shown.startswith("(no "):
+                                            layer[field_name] = shown
+                                            sv.set(shown, _silent=True)
                                         w.blockSignals(False)
                                         if "trace_id" in field:
                                             field["trace_id"] = on_change_update(frame, sub_frame, sv, field, multiple_name)
