@@ -70,7 +70,7 @@ jobs:
           # TEMPORANEO: si compila solo bcSnappy per accorciare i tempi di test.
           # Per tornare a compilare tutto basta scommentare la riga sotto
           # ed eliminare quella con la sola bcSnappy.
-          $apps = @("bcSnappy", "carParks", "turboApp", "envyFlow", "fea")
+          $apps = @("bcSnappy", "carParks", "turboApp", "envyFlow", "fea", "extruSimple")
           #$apps = @("bcSnappy")
           foreach ($app in $apps) {
             Write-Host "=== Building $app ==="
