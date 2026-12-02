@@ -93,11 +93,19 @@ Requirements:
   ([APIKEY docs](https://docs.cloudhpc.cloud/APIKEY/)). The key gives full access
   to your account: keep it private.
 
-Download the server package (a `.whl` file) from
-<!-- TODO: link to the download page / customer area -->
-[the cloudHPC download page](https://cloudhpc.cloud), then install it with
-[pipx](https://pipx.pypa.io) (recommended: isolated, and the command ends up in
-`~/.local/bin`, easy to find for desktop apps):
+!!! note "How to get the server package"
+    The server package is a `.whl` file. To get it, write to
+    [support@cloudhpc.cloud](mailto:support@cloudhpc.cloud?subject=cloudHPC%20MCP%20server%20package)
+    from the email address of your cloudHPC account: we send you the latest version.
+    The same file works with every assistant listed below (Claude Desktop, Claude
+    Code, ChatGPT/Codex, Gemini CLI, VS Code/Copilot, ...). Write to the same
+    address to get new versions.
+
+    No installation is needed for the [hosted endpoint](#web-apps-hosted-endpoint)
+    (claude.ai, ChatGPT, Gemini web apps), which you can use right away.
+
+Install it with [pipx](https://pipx.pypa.io) (recommended: isolated, and the
+command ends up in `~/.local/bin`, easy to find for desktop apps):
 
 ```bash
 pipx install ./cloudhpc_mcp-<version>-py3-none-any.whl
@@ -109,8 +117,12 @@ or with pip:
 pip install ./cloudhpc_mcp-<version>-py3-none-any.whl
 ```
 
-To update, download the new package and run `pipx install --force` (or
-`pip install --upgrade`) with the new file.
+Install it once, then add it to each app you use
+([Connect your AI assistant](#connect-your-ai-assistant)).
+
+To update, ask [support@cloudhpc.cloud](mailto:support@cloudhpc.cloud) for the
+new package and run `pipx install --force` (or `pip install --upgrade`) with the
+new file.
 
 This installs the `cloudhpc-mcp` command. Find its full path, you may need it
 below:
@@ -130,7 +142,9 @@ There are two ways to connect:
 
 - **Local installation** (desktop and terminal apps): the server runs on your
   computer, so it can read your case folders and save results next to them. All
-  tools are available. Recommended.
+  tools are available. Recommended. The package is available on request from
+  [support@cloudhpc.cloud](mailto:support@cloudhpc.cloud) (see
+  [Installation](#installation)).
 - **Hosted endpoint** (web apps): `https://mcp.cloudhpc.cloud/mcp`, nothing to
   install. You connect by signing in once with your API key (OAuth) or by
   sending the key in a header. It cannot read files on your computer: you
@@ -429,6 +443,7 @@ and `"headers"`; Codex CLI uses `url` and `http_headers` in `config.toml`).
 
 | Problem | Fix |
 |---|---|
+| I do not have the `.whl` package | Write to [support@cloudhpc.cloud](mailto:support@cloudhpc.cloud) from your account's email address. Meanwhile you can use the [hosted endpoint](#web-apps-hosted-endpoint), which needs no installation. |
 | The assistant does not see the cloudHPC tools | Restart the app after editing its configuration; in terminal apps check with `/mcp` or `mcp list`. |
 | `command not found` / server fails to start | Use the full path of `cloudhpc-mcp` (`which cloudhpc-mcp`). Desktop apps do not load your shell's PATH, conda or virtual environments. |
 | `Unauthorized: the API key is invalid` | Copy the key again from your cloudHPC profile page. |
@@ -443,6 +458,5 @@ and `"headers"`; Codex CLI uses `url` and `http_headers` in `config.toml`).
 ## Support
 
 - cloudHPC documentation: https://docs.cloudhpc.cloud
-- Questions and problems with the MCP server: contact cloudHPC support from
-  https://cloudhpc.cloud
-
+- Installation package (`.whl`), questions and problems with the MCP server:
+  [support@cloudhpc.cloud](mailto:support@cloudhpc.cloud)
