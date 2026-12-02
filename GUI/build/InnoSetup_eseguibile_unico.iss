@@ -53,6 +53,7 @@ Name: turboApp;   Description: "turboApp";   Types: full
 ;Name: valveFlow;  Description: "valveFlow";   Types: full
 ;Name: watAirFlux; Description: "watAirFlux";   Types: full
 Name: fea;        Description: "fea";   Types: full
+Name: extruSimple; Description: "extruSimple";   Types: full
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -73,6 +74,7 @@ Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\turboApp\_in
 ;Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\valveFlow\_internal";  Components: valveFlow
 ;Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\watAirFlux\_internal"; Components: watAirFlux
 Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\fea\_internal";        Components: fea
+Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\extruSimple\_internal";        Components: extruSimple
 
 [UninstallDelete]
 ; At uninstall remove each app folder entirely (runtime-generated files like
@@ -88,6 +90,7 @@ Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\turboApp";  
 ;Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\valveFlow";  Components: valveFlow
 ;Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\watAirFlux"; Components: watAirFlux
 Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\fea";        Components: fea
+Type: filesandordirs; Name: "C:\Program Files (x86)\CFD FEA Service\extruSimple";        Components: extruSimple
 
 [Files]
 ;Source: "..\..\dist\HVACFlow\HVACFlow.exe";    DestDir: "C:\Program Files (x86)\CFD FEA Service\HVACFlow"; Flags: ignoreversion;                                 Components: HVACFlow
@@ -140,6 +143,12 @@ Source: "..\..\dist\fea\*";        DestDir: "C:\Program Files (x86)\CFD FEA Serv
 Source: "..\xml\GUIsetup-fea.xml";  DestDir: "C:\Program Files (x86)\CFD FEA Service\fea\_internal"; DestName: "GUIsetup.xml"; Flags: ignoreversion skipifsourcedoesntexist;       Components: fea
 Source: "..\LOGO.png";          DestDir: "C:\Program Files (x86)\CFD FEA Service\fea"; DestName: "LOGO.png"; Flags: ignoreversion skipifsourcedoesntexist;           Components: fea
 
+
+Source: "..\..\dist\extruSimple\extruSimple.exe";    DestDir: "C:\Program Files (x86)\CFD FEA Service\extruSimple"; Flags: ignoreversion skipifsourcedoesntexist;                                 Components: extruSimple
+Source: "..\..\dist\extruSimple\*";               DestDir: "C:\Program Files (x86)\CFD FEA Service\extruSimple"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist; Components: extruSimple
+Source: "..\xml\GUIsetup-extruSimple.xml";         DestDir: "C:\Program Files (x86)\CFD FEA Service\extruSimple\_internal"; DestName: "GUIsetup.xml"; Flags: ignoreversion skipifsourcedoesntexist;       Components: extruSimple
+Source: "..\LOGO.png";                      DestDir: "C:\Program Files (x86)\CFD FEA Service\extruSimple"; DestName: "LOGO.png"; Flags: ignoreversion skipifsourcedoesntexist;           Components: extruSimple
+
 [Icons]
 ;Name: "{autodesktop}\HVACFlow"; Filename: "C:\Program Files (x86)\CFD FEA Service\HVACFlow\HVACFlow.exe"; Tasks: desktopicon
 Name: "{autodesktop}\bcSnappy"; Filename: "C:\Program Files (x86)\CFD FEA Service\bcSnappy\bcSnappy.exe"; Tasks: desktopicon
@@ -151,7 +160,7 @@ Name: "{autodesktop}\turboApp"; Filename: "C:\Program Files (x86)\CFD FEA Servic
 ;Name: "{autodesktop}\valveFlow";Filename: "C:\Program Files (x86)\CFD FEA Service\valveFlow\valveFlow.exe"; Tasks: desktopicon
 ;Name: "{autodesktop}\watAirFlux";Filename: "C:\Program Files (x86)\CFD FEA Service\watAirFlux\watAirFlux.exe"; Tasks: desktopicon
 Name: "{autodesktop}\fea";Filename: "C:\Program Files (x86)\CFD FEA Service\fea\fea.exe"; Tasks: desktopicon
+Name: "{autodesktop}\extruSimple"; Filename: "C:\Program Files (x86)\CFD FEA Service\extruSimple\extruSimple.exe"; Tasks: desktopicon
 
 ;[Run]
 ;Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
-

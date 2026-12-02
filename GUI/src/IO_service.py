@@ -23,6 +23,7 @@ def create_xml_datastructure(XML_rep, setup_filepath):
          specify_name = False
          single_file = True
          probe_point = False
+         list_src = None
 
          # Get attributes of the XML node.
          for i in range( node.attributes.length ):
@@ -39,6 +40,8 @@ def create_xml_datastructure(XML_rep, setup_filepath):
                single_file = convert_string_to_bool(attribute.nodeValue)
             if attribute.nodeName.lower() == "probePoint".lower():
                probe_point = convert_string_to_bool(attribute.nodeValue)
+            if attribute.nodeName == "list":
+               list_src = attribute.nodeValue.strip()   # type="accordion"
 
          # Convert the XML node value based on its type.
          if type == "int":
@@ -81,6 +84,8 @@ def create_xml_datastructure(XML_rep, setup_filepath):
          #if specify_name:
          XML_temp_rep["specifyName"] = specify_name
          XML_temp_rep["probePoint"] = probe_point
+         if list_src is not None:
+            XML_temp_rep["list"] = list_src
 
          #if single_file:
          XML_temp_rep["singleFile"] = single_file
@@ -122,6 +127,10 @@ def prepare_data(data):
          for _ in to_remove:
             data_copy[k]["data"].pop(_, None)
    print(f"data copy after files dict transform: {data_copy}")
+
+   # type="accordion": one element per item, <accordion>name</accordion> inside
+   from accordion import expand_for_export
+   expand_for_export(data_copy)
 
    multiples = {}
    popKeys = {}
@@ -329,6 +338,8 @@ def export_to_xml(XML_filename):
 
    # ── Block export if GEO-tab requirements aren't satisfied ─────────────
    _violations = _check_cad_requirements()
+   from accordion import export_violations as _acc_violations
+   _violations = list(_violations or []) + _acc_violations()
    if _violations:
       from PySide6.QtWidgets import QMessageBox
       QMessageBox.critical(
@@ -452,7 +463,10 @@ def export_to_xml(XML_filename):
             print(f"popping {nested_key} as it is a list")
             to_remove.append(nested_key)
 
-         elif "file" in nested_key:
+         # attached files are exported as "file_<path>": <option or None>.
+         # "file" in nested_key also matched multiples whose name contains
+         # "file" (e.g. "nomi_file_patch") and crashed on their dict value
+         elif nested_key.startswith("file_") and not isinstance(nested_value, dict):
             print(f"found file in nested_key: {nested_key} and nested_value: {nested_value} in last_element: {last_element}")
             # Remove existing elements with the same nested_key
             existing_elements = doc.getElementsByTagName(nested_key)
@@ -526,6 +540,10 @@ def load_xml(tk_string_map, frames_map):
    print("__________ALL DATA AFTER GLOBAL UPDATE_____________")
    print(data_instance.all_data)
    update_fields(tk_string_map, frames_map)
+
+   # accordions: rebuild their sections from the reopened files and values
+   from accordion import refresh_all as _acc_refresh_all
+   _acc_refresh_all()
 
    # 3. Restore any embedded CAD session (groups, colours, hidden faces, ...)
    #    from the base64-encoded JSON stored in each type=CAD field's text.
@@ -619,6 +637,7 @@ def _restore_cad_fields():
     )
 
 def parse_XML_to_dict(xml_content):
+   from accordion import is_accordion_element, read_accordion_element
    xmldoc = minidom.parseString(xml_content)
    root = xmldoc.getElementsByTagName('sysData')[0]
 
@@ -651,6 +670,10 @@ def parse_XML_to_dict(xml_content):
             sub_data = {"sub_frames": {}, "data": {}}
             for child in node.childNodes:
                print(f"child: {child} nodeType: {child.nodeType}")
+               # type="accordion" item: <item><accordion>name</accordion>...</item>
+               if child.nodeType == 1 and is_accordion_element(child):
+                  read_accordion_element(child, sub_data["data"])
+                  continue
                #check if child is a subframe and doesn't contain "multi"
                if child.nodeType == 1 and any(grandchild.nodeType == 1 for grandchild in child.childNodes) and not any(grandchild.nodeName == "multi" for grandchild in child.childNodes):
                   print(f"child: {child} is a subframe")

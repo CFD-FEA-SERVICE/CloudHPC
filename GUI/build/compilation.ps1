@@ -36,7 +36,8 @@ $apps = @(
     # "valveFlow",
     "envyFlow",
     # "watAirFlux",
-    "fea"
+    "fea",
+    "extruSimple"
 )
 
 foreach ($app in $apps) {

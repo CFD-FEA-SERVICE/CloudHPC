@@ -61,6 +61,8 @@ def update_fields(qt_string_map, frames_map, current_frame=None):
         data = frame_content.get("data", {})
 
         for var_name, var_value in data.items():
+            if isinstance(var_value, dict) and var_value.get("__accordion__"):
+                continue   # type="accordion": redrawn by accordion.refresh_all()
             if isinstance(var_value, dict):
                 contains_list = any(isinstance(v, list) for v in var_value.values())
                 if contains_list:

@@ -55,8 +55,7 @@
 			</pointInside>
 
 			<!-- boundary surfaces: inlet*, outlet_N, walls, symmetry -->
-			<!-- patch type="multiple" specifyName="attachments"> -->
-			<patch type="multiple" specifyName="true" >
+			<patch type="accordion" list="attachments"> 
 				<type type="dropdown">wall<option type="string">wall</option>
 				                          <option type="string">patch</option>
 				                          <option type="string">symmetry</option>

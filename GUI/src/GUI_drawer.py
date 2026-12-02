@@ -60,6 +60,9 @@ def _notify_attachment_dropdowns():
     for cb in _attachment_refresh_callbacks:
         try: cb()
         except Exception: pass
+    # type="accordion" with list="attachments" follows the imported files
+    from accordion import refresh_all
+    refresh_all()
 
 
 # ── handle_image ──────────────────────────────────────────────────────────────
@@ -397,7 +400,9 @@ def handle_file_type(root, XML_representation, qt_string_map, frame, sub_frame,
 
             rb = QPushButton("Remove")
             rb.setFixedWidth(70)
-            rb.clicked.connect(_rm)
+            # clicked passes checked=False as first argument: without the lambda
+            # _rm got f=False and nothing was removed
+            rb.clicked.connect(lambda _checked=False, f=fp: _rm(f))
             rl.addWidget(rb)
 
             if options:
@@ -429,7 +434,7 @@ def handle_file_type(root, XML_representation, qt_string_map, frame, sub_frame,
                         display_selected_files()
 
                 bb = QPushButton("Browse Again")
-                bb.clicked.connect(_browse)
+                bb.clicked.connect(lambda _checked=False, f=fp: _browse(f))
                 rl.addWidget(bb)
 
             list_l.addWidget(rw)

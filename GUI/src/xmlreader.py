@@ -45,6 +45,7 @@ from GUI_drawer import (
     handle_single_value_type, handle_multiple, handle_software_type,
     initialize_window, add_multiple_separator,
 )
+from accordion import parse_accordion_fields, handle_accordion
 from utils import add_default_multiples_to_data, set_multiples_association, rm_buttons_map
 from data_singleton import DataSingleton
 
@@ -104,6 +105,7 @@ def generate_GUI():
     current_multiple_name = None
     multiple_start_indent = 1
     multiple_render_frame = None   # the active_frame the multiple block was drawn into
+    skip_to = 0                    # children of an accordion are drawn by the accordion
 
     root, tab_control = initialize_window(
         qt_string_map, frames_map, XML_filename, rootTitle, GUIsetup_filename
@@ -128,6 +130,9 @@ def generate_GUI():
             current_multiple_name = None
             is_multiple = False
             multiple_render_frame = None
+
+        if i < skip_to:
+            continue
 
         if XML_representation[i]["name"] == "option" and "id" not in XML_representation[i]:
             continue
@@ -220,6 +225,18 @@ def generate_GUI():
                 sub_frame = None
                 current_tab_frame = create_tab_frame(frames_map, tab_control, XML_representation[i])
                 active_frame = current_tab_frame
+
+        elif t == "accordion":
+            id_prev = i - 1
+            while XML_representation[id_prev]["name"] == "option": id_prev -= 1
+            if XML_representation[i]["indent"] == 1:
+                current_tab_frame = basic_settings_frame; active_frame = current_tab_frame; sub_frame = None
+            elif XML_representation[i]["indent"] < XML_representation[id_prev]["indent"]:
+                active_frame = current_tab_frame; sub_frame = None
+            elif XML_representation[i]["indent"] <= 3 and active_frame == sub_frame:
+                active_frame = current_tab_frame
+            acc_fields, skip_to = parse_accordion_fields(XML_representation, i)
+            handle_accordion(active_frame, sub_frame, XML_representation[i], acc_fields, row_num)
 
         elif t == "multiple":
             is_multiple = True
