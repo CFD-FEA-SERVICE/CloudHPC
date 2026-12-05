@@ -22,7 +22,7 @@
       Cross* / Carreau* according to viscModel
 -->
 <setupData>
-	<XMLFileDescription filename="CFD_input.xml" appname="ExtraSimple">
+	<XMLFileDescription filename="CFD_input.xml" appname="ExtruSimple">
 
 		<!-- STL import: one file per surface. File name = surface name (inlet.stl, outlet_0.stl,
 		     wall.stl, ...). On Save As / Run on Cloud they are copied to attachments/. -->
@@ -113,8 +113,8 @@
 		</CFD>
 	</XMLFileDescription>
 	<cloudExecution>
-		<script>openFoam-of14</script>
-		<ram>highmem</ram>
+		<script>extruSimple</script>
+		<ram>highcore</ram>
 		<nopre>0</nopre>
 		<download>OPENFOAM-solution.tar.gz</download>
 		<download>OPENFOAM-constant.tar.gz</download>
