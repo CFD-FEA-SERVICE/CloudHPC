@@ -132,8 +132,9 @@ which cloudhpc-mcp          # Linux / macOS
 where cloudhpc-mcp          # Windows
 ```
 
-The API key is read from the `CLOUDHPC_APIKEY` environment variable or, if that
-is not set, from the file `~/.cfscloudhpc/apikey` created by
+The API key is read from the `CLOUDHPC_API_KEY` environment variable (the older
+name `CLOUDHPC_APIKEY` still works) or, if that is not set, from the file
+`~/.cfscloudhpc/apikey` created by
 [cloudHPCexec](https://github.com/CFD-FEA-SERVICE/CloudHPC/tree/master/exampleAPI).
 
 ## Connect your AI assistant
@@ -178,7 +179,7 @@ Open **Settings > Developer > Edit Config** and add the server to
   "mcpServers": {
     "cloudhpc": {
       "command": "cloudhpc-mcp",
-      "env": { "CLOUDHPC_APIKEY": "your-api-key" }
+      "env": { "CLOUDHPC_API_KEY": "your-api-key" }
     }
   }
 }
@@ -190,7 +191,7 @@ conversation.
 #### Claude Code
 
 ```bash
-claude mcp add --scope user cloudhpc -e CLOUDHPC_APIKEY=your-api-key -- cloudhpc-mcp
+claude mcp add --scope user cloudhpc -e CLOUDHPC_API_KEY=your-api-key -- cloudhpc-mcp
 ```
 
 `--scope user` makes it available in every folder. Check it with `claude mcp list`
@@ -204,7 +205,7 @@ In recent versions of the ChatGPT desktop app: **Settings > MCP servers > Add
 server**, choose **STDIO**:
 
 - Command: `cloudhpc-mcp`
-- Environment variable: `CLOUDHPC_APIKEY` = `your-api-key`
+- Environment variable: `CLOUDHPC_API_KEY` = `your-api-key`
 
 The app shares its MCP configuration with Codex (`~/.codex/config.toml`, see
 below), so a server added in one is available in the other. Availability
@@ -214,7 +215,7 @@ connectors and cannot run this local server.
 #### Codex CLI
 
 ```bash
-codex mcp add cloudhpc --env CLOUDHPC_APIKEY=your-api-key -- cloudhpc-mcp
+codex mcp add cloudhpc --env CLOUDHPC_API_KEY=your-api-key -- cloudhpc-mcp
 ```
 
 or edit `~/.codex/config.toml`:
@@ -225,7 +226,7 @@ command = "cloudhpc-mcp"
 tool_timeout_sec = 1900        # wait_for_simulation can wait up to 30 minutes
 
 [mcp_servers.cloudhpc.env]
-CLOUDHPC_APIKEY = "your-api-key"
+CLOUDHPC_API_KEY = "your-api-key"
 ```
 
 Check it with `codex mcp list`.
@@ -235,7 +236,7 @@ Check it with `codex mcp list`.
 #### Gemini CLI
 
 ```bash
-gemini mcp add -s user -e CLOUDHPC_APIKEY=your-api-key cloudhpc cloudhpc-mcp
+gemini mcp add -s user -e CLOUDHPC_API_KEY=your-api-key cloudhpc cloudhpc-mcp
 ```
 
 or edit `~/.gemini/settings.json`:
@@ -245,14 +246,14 @@ or edit `~/.gemini/settings.json`:
   "mcpServers": {
     "cloudhpc": {
       "command": "cloudhpc-mcp",
-      "env": { "CLOUDHPC_APIKEY": "$CLOUDHPC_APIKEY" },
+      "env": { "CLOUDHPC_API_KEY": "$CLOUDHPC_API_KEY" },
       "timeout": 1900000
     }
   }
 }
 ```
 
-`$CLOUDHPC_APIKEY` takes the key from your shell (`export CLOUDHPC_APIKEY=...`);
+`$CLOUDHPC_API_KEY` takes the key from your shell (`export CLOUDHPC_API_KEY=...`);
 `timeout` (milliseconds) lets `wait_for_simulation` wait up to 30 minutes.
 Check it with `/mcp` inside Gemini CLI.
 
@@ -275,7 +276,7 @@ Run **MCP: Open User Configuration** from the Command Palette (or create
     "cloudhpc": {
       "type": "stdio",
       "command": "cloudhpc-mcp",
-      "env": { "CLOUDHPC_APIKEY": "${input:cloudhpc-key}" }
+      "env": { "CLOUDHPC_API_KEY": "${input:cloudhpc-key}" }
     }
   }
 }
@@ -295,7 +296,7 @@ Edit `~/.copilot/mcp-config.json`:
       "type": "local",
       "command": "cloudhpc-mcp",
       "args": [],
-      "env": { "CLOUDHPC_APIKEY": "your-api-key" },
+      "env": { "CLOUDHPC_API_KEY": "your-api-key" },
       "tools": ["*"]
     }
   }
@@ -308,7 +309,7 @@ Windows does not support custom MCP servers.
 ### Other MCP clients
 
 Configure a **stdio** server with command `cloudhpc-mcp` and the environment
-variable `CLOUDHPC_APIKEY`.
+variable `CLOUDHPC_API_KEY`.
 
 ### Web apps (hosted endpoint)
 
