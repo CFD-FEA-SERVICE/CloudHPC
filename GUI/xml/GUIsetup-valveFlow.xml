@@ -254,7 +254,7 @@
         <cloudExecution>
               <script>cloudHPC-valveFlow</script>
 	      <ram>highmem</ram>
-              <nopre>1</nopre>
+              <regular>1</regular>
               <download>RESULTS.tar.gz</download>
               <download>logs.tar.gz</download>
         </cloudExecution>

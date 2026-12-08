@@ -58,7 +58,7 @@
         <cloudExecution>
   	      <script>cloudHPC-CFDtemplate</script>
 	      <ram>highmem</ram>
-              <nopre>0</nopre>
+              <regular>0</regular>
 	      <download>OPENFOAM-constant.tar.gz</download>
 	      <download>OPENFOAM-system.tar.gz</download>
         </cloudExecution>

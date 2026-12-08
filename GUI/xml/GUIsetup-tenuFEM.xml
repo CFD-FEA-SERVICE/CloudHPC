@@ -171,7 +171,7 @@
         <cloudExecution>
               <script>cloudHPC-tenuFEM</script>
 	      <ram>highmem</ram>
-              <nopre>0</nopre>
+              <regular>0</regular>
               <download>RESULTS.tar.gz</download>
               <download>logs.tar.gz</download>
         </cloudExecution>

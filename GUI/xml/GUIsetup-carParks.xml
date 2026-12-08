@@ -137,7 +137,7 @@
         <cloudExecution>
               <script>cloudHPC-CFDtemplate</script>
 	      <ram>hypercore</ram>
-              <nopre>0</nopre>
+              <regular>0</regular>
 	      <download>OPENFOAM-solution.tar.gz</download>
 	      <download>OPENFOAM-constant.tar.gz</download>
 	      <download>OPENFOAM-system.tar.gz</download>

@@ -1,7 +1,8 @@
 import tkinter as tk
 from tkinter import ttk, filedialog
 import webbrowser
-import requests
+import cloudhpc
+from cloudhpc import errors as chpc_errors
 import shutil, zipfile
 from threading import Thread
 from pathlib import Path
@@ -19,7 +20,7 @@ class CloudHPCApp:
             self.Output_filename = XMLfilename
             self.GUIsetup_filename = GUIsetup_filename
             self.cpu = vCPU
-            self.nopre = None
+            self.regular = False
             self.script = None
             self.ram = None
             self.data_instance = DataSingleton.get_instance()
@@ -123,8 +124,12 @@ class CloudHPCApp:
     def validate_api_key(self):
         # Make a request to validate the API key
         
-        response = requests.get('https://cloud.cfdfeaservice.it/api/v2/simulation/view-cpu', headers=self.get_headers())
-        if response.status_code == 200:
+        try:
+            key_ok = self.get_client().check_key()
+        except chpc_errors.CloudHPCError as e:
+            print(f"API key check failed: {e}")
+            key_ok = False
+        if key_ok:
             # If the API key is valid, set up the full UI
             self.save_api_key()
             if hasattr(self, 'master') and isinstance(self.master, tk.Tk):
@@ -153,13 +158,18 @@ class CloudHPCApp:
 
                 print(f"script {cloud_execution.findtext('script')}")
                 print(f"ram {cloud_execution.findtext('ram')}")
-                print(f"nopre {cloud_execution.findtext('nopre')}")
+                # <regular>1</regular> = regular (non-preemptible) instance, 0 = spot.
+                # Older GUIsetup files use <nopre> with the same meaning.
+                regular = cloud_execution.findtext('regular')
+                if regular is None:
+                    regular = cloud_execution.findtext('nopre')
+                print(f"regular {regular}")
                 return {
                     #TODO da togliere [passato come inizializzazione
                     #'vCPU': cloud_execution.findtext('vCPU'),
                     'script': cloud_execution.findtext('script'),
                     'ram': cloud_execution.findtext('ram'),
-                    'nopre': cloud_execution.findtext('nopre')
+                    'regular': (regular or '0').strip() == '1'
                 }
             else:
                 print("cloud_execution is NONE")
@@ -175,7 +185,7 @@ class CloudHPCApp:
 
         self.script = params['script']
         self.ram = params['ram']
-        self.nopre = params['nopre']
+        self.regular = params['regular']
         self.launch_simulation()
 
     def launch_simulation(self):
@@ -190,8 +200,8 @@ class CloudHPCApp:
                  print( "Cloud execution starts" )
                  self.delete_folder_cloudhpc()
                  self.compress_folder()
-                 self.upload_zip_file()
-                 self.execute_simulation_with_params()
+                 if self.upload_zip_file():
+                    self.execute_simulation_with_params()
                  self.delete_zip_file()
                  return
 
@@ -251,69 +261,52 @@ class CloudHPCApp:
             print("No folder selected")
 
     def delete_folder_cloudhpc(self):
-        data = { "path": os.path.basename(self.exported_folder_path) }
+        folder = os.path.basename(self.exported_folder_path)
         try:
-           filename = requests.post( 'https://cloud.cfdfeaservice.it/api/v2/storage/view-by-path', 
-                                     headers=self.get_headers(), json=data )
-
-           print( "ID TO DELETE: " + str( filename.json()["response"]["id"] ) )
-
-           response = requests.delete("https://cloud.cfdfeaservice.it/api/v2/storage/delete/" +
-                                                   str( filename.json()["response"]["id"] ), 
-                                      headers=self.get_headers() )
-
-           print( response.json() )
-
+           print( "DELETED: " + str( self.get_client().storage.delete(folder) ) )
+        except chpc_errors.NotFoundError:
+           pass  # first run: nothing to delete
         except Exception as e:
-           print(f"Error during upload: {e}")
+           print(f"Error during delete: {e}")
 
     def upload_zip_file(self):
-        data = {
-            "dirname": os.path.basename(self.exported_folder_path),
-            "filename": "simulation.zip",
-            "contentType": "application/gzip"
-        }
         try:
-            upload_response = requests.post('https://cloud.cfdfeaservice.it/api/v2/storage/upload-url', 
-                                            headers=self.get_headers(), json=data)
-            if upload_response.status_code == 200:
-                upload_url = upload_response.json()['response']['url']
-                with open(os.path.join(self.exported_folder_path, "simulation.zip"), 'rb') as file:
-                    requests.put(upload_url, data=file, headers={'content-type': 'application/gzip'})
-            else:
-                print("Error obtaining upload URL")
+            self.get_client().storage.upload_file(
+                os.path.join(self.exported_folder_path, "simulation.zip"),
+                os.path.basename(self.exported_folder_path),
+                "simulation.zip",
+                content_type="application/gzip")
+            return True
+        except ValueError as e:   # folder name cloudHPC would reject (spaces, brackets, ...)
+            tk.messagebox.showerror(title="Upload failed", message=str(e))
         except Exception as e:
             print(f"Error during upload: {e}")
+        return False
 
     def delete_zip_file(self):
         if os.path.isfile( os.path.join(self.exported_folder_path, "simulation.zip") ):
             os.remove( os.path.join(self.exported_folder_path, "simulation.zip") )
 
     def execute_simulation_with_params(self):
-        data = {
-            "cpu": int(self.cpu),
-            "ram": self.ram,
-            "nopre": int(self.nopre),
-            "folder": os.path.basename(self.exported_folder_path),
-            "script": self.script,
-        }
+        client = self.get_client()
         try:
-            clear_cache   = requests.delete('https://cloud.cfdfeaservice.it/api/v2/user/delete-cache', headers=self.get_headers())
-
-            exec_response = requests.post('https://cloud.cfdfeaservice.it/api/v2/simulation/add', 
-                                          headers=self.get_headers(), json=data)
-            if exec_response.status_code == 200:
-                execution_id = exec_response.json()['response']
-                print("Execution ID:", execution_id)
-                webbrowser.open(f'https://cloud.cfdfeaservice.it/en/simulation/view/{execution_id}')
- 
-            else:
-                print(f"Error executing simulation {exec_response.content}")
+            execution_id = client.simulations.launch(
+                cpu=int(self.cpu),
+                ram=self.ram,
+                script=self.script,
+                folder=os.path.basename(self.exported_folder_path),
+                regular=self.regular)
+            print("Execution ID:", execution_id)
+            webbrowser.open(client.simulation_page(execution_id))
         except Exception as e:
             print(f"Error during simulation execution: {e}")
 
-    def get_headers(self):
-        return {"X-API-key": self.apikey.get().rstrip("\n"), "accept": "application/json"}
+    def get_client(self):
+        key = self.apikey.get().strip()
+        if getattr(self, '_client', None) is None or self._client_key != key:
+            self._client = cloudhpc.Client(key, from_env=False, app="cloudHPC-GUI")
+            self._client_key = key
+        return self._client
 
 class CloudHPCDownload:
     def __init__(self, XMLfilename, GUIsetup_filename):
@@ -395,8 +388,12 @@ class CloudHPCDownload:
     def validate_api_key(self):
         # Make a request to validate the API key
         
-        response = requests.get('https://cloud.cfdfeaservice.it/api/v2/simulation/view-cpu', headers=self.get_headers())
-        if response.status_code == 200:
+        try:
+            key_ok = self.get_client().check_key()
+        except chpc_errors.CloudHPCError as e:
+            print(f"API key check failed: {e}")
+            key_ok = False
+        if key_ok:
             # If the API key is valid, set up the full UI
             self.save_api_key()
             if hasattr(self, 'master') and isinstance(self.master, tk.Tk):
@@ -461,14 +458,9 @@ class CloudHPCDownload:
 
                try:
                   print( "@@ DOWNLOAD FILE " + file_to_download + " @@" )
-                  response = requests.post( 'https://cloud.cfdfeaservice.it/api/v2/storage/view-by-path', headers=self.get_headers(), data={ "path": os.path.basename( folder_path ) + "/" + file_to_download } )
-                  print( response.json() )
-
-                  url = requests.get( 'https://cloud.cfdfeaservice.it/api/v2/storage/view-url/' + str( response.json()['response']['id'] ), headers=self.get_headers() )
-                  print( url.json() )
-
-                  filecontent = requests.get( url.json()['response']['mediaLink'] )
-                  open( os.path.join( folder_path, os.pardir, file_to_download ) , 'wb').write(filecontent.content)
+                  self.get_client().storage.download(
+                      os.path.basename( folder_path ) + "/" + file_to_download,
+                      os.path.join( folder_path, os.pardir, file_to_download ) )
 
                   shutil.unpack_archive( os.path.join( folder_path, os.pardir, file_to_download ), folder_path )
                   os.remove( os.path.join( folder_path, os.pardir, file_to_download) )
@@ -488,6 +480,10 @@ class CloudHPCDownload:
             tk.messagebox.showerror( title="Download failed", message="No folder selected" )
             print("No folder selected")
 
-    def get_headers(self):
-        return {"X-API-key": self.apikey.get().rstrip("\n"), "accept": "application/json"}
+    def get_client(self):
+        key = self.apikey.get().strip()
+        if getattr(self, '_client', None) is None or self._client_key != key:
+            self._client = cloudhpc.Client(key, from_env=False, app="cloudHPC-GUI")
+            self._client_key = key
+        return self._client
 

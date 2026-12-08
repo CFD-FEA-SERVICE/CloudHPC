@@ -15,7 +15,7 @@
         <cloudExecution>
 	      <script>cloudHPC-cloudIA</script>
 	      <ram>highmem</ram>
-              <nopre>1</nopre>
+              <regular>1</regular>
 	      <download>CODE-ASTER.tar.gz</download>
         </cloudExecution>
 </setupData>

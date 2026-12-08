@@ -115,7 +115,7 @@
 	<cloudExecution>
 		<script>extruSimple</script>
 		<ram>highcore</ram>
-		<nopre>0</nopre>
+		<regular>0</regular>
 		<download>OPENFOAM-solution.tar.gz</download>
 		<download>OPENFOAM-constant.tar.gz</download>
 		<download>OPENFOAM-system.tar.gz</download>
