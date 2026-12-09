@@ -77,10 +77,23 @@
 		   </app>
                    <rhoInf type="float">1.20</rhoInf>
                    <mu     type="float">0.00001825</mu>
-                   <Diffusivity type="float">0.00002170</Diffusivity>
-                   <Qm3hSupply type="float">10000</Qm3hSupply>
-                   <Qm3hExhaust type="float">10000</Qm3hExhaust>
-                   <Qm3hJetFans type="float">10000</Qm3hJetFans>
+		   <Diffusivity type="float">0.00002170</Diffusivity>
+
+                   <GlobalFans type="frame">
+                      <Qm3hSupply type="float">10000</Qm3hSupply>
+                      <Qm3hExhaust type="float">10000</Qm3hExhaust>
+                      <Qm3hJetFans type="float">10000</Qm3hJetFans>
+  	           </GlobalFans>
+
+                   <CustomSupply type="multiple" specifyName="false">
+                        <Qm3hSupply type="float">10000</Qm3hSupply>
+		   </CustomSupply>
+                   <CustomExhaust type="multiple" specifyName="false">
+                        <Qm3hExhaust type="float">10000</Qm3hExhaust>
+		   </CustomExhaust>
+                   <CustomJetFan type="multiple" specifyName="false">
+                        <Qm3hJetFan type="float">10000</Qm3hJetFan>
+		   </CustomJetFan>
 
                    <UInitial type="frame">
                  	<X type="float">0.0</X>
