@@ -61,9 +61,14 @@ jobs:
           # pip resta solo per i pacchetti senza Qt.
           conda install -y -c conda-forge pythonocc-core pyside6
           python -m pip install --upgrade pip
-          pip install pyvista pyvistaqt requests pyinstaller
+          # Not 'pip install -r GUI\requirements.txt': it lists PySide6, which
+          # must come from conda (see above). Keep this line in sync with the
+          # pip-only entries of requirements.txt.
+          pip install pyvista pyvistaqt cloudhpc pyinstaller
           conda list | Select-String -Pattern "pyside6|shiboken|qt-main|qt6-main|pythonocc|occt"
           python -c "import PySide6, OCC.Core.STEPControl; print('PySide6', PySide6.__version__, '+ OCC OK')"
+          # Without the SDK, GUI_drawer hides 'Run on Cloud' and the CloudHPC menu
+          python -c "import cloudhpc; print('cloudhpc SDK', cloudhpc.__version__)"
 
       - name: Build applications (PyInstaller)
         run: |
