@@ -830,8 +830,8 @@ def initialize_window(qt_string_map, frames_map, xml_filename,
         dl.triggered.connect(lambda: CloudHPCDownload(xml_filename, guisetup_filename))
         ka = cloud_menu.addAction("Change Api Key")
         ka.triggered.connect(lambda: CloudHPCApp(xml_filename, guisetup_filename, first_time=False))
-    except ImportError:
-        pass
+    except ImportError as e:
+        print(f"WARNING: cloudHPC menu disabled, import failed: {e} (pip install cloudhpc?)")
 
     central = QWidget(); win.setCentralWidget(central)
     main_l = QVBoxLayout(central); main_l.setContentsMargins(4,4,4,4)
@@ -848,8 +848,8 @@ def initialize_window(qt_string_map, frames_map, xml_filename,
         run_btn = QPushButton("Run on Cloud")
         run_btn.clicked.connect(lambda: CloudHPCApp(xml_filename, guisetup_filename, vcpu.currentText()))
         nav_l.addWidget(vcpu); nav_l.addWidget(run_btn)
-    except ImportError:
-        pass
+    except ImportError as e:
+        print(f"WARNING: 'Run on Cloud' disabled, import failed: {e} (pip install cloudhpc?)")
 
     nav_l.addWidget(next_btn)
     nav_l.addStretch()
