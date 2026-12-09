@@ -109,6 +109,8 @@
     </li>
     </ul>
                   </li>
+                  <li class="toctree-l1"><a class="" href="https://github.com/CFD-FEA-SERVICE/cloudHPC-pythonSDK">pythonSDK  - Install cloudhpc</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">REST API</span></p>
               <ul>
@@ -329,8 +331,9 @@ below:</p>
 <div class="highlight"><pre><span></span><code>which<span class="w"> </span>cloudhpc-mcp<span class="w">          </span><span class="c1"># Linux / macOS</span>
 where<span class="w"> </span>cloudhpc-mcp<span class="w">          </span><span class="c1"># Windows</span>
 </code></pre></div>
-<p>The API key is read from the <code>CLOUDHPC_APIKEY</code> environment variable or, if that
-is not set, from the file <code>~/.cfscloudhpc/apikey</code> created by
+<p>The API key is read from the <code>CLOUDHPC_API_KEY</code> environment variable (the older
+name <code>CLOUDHPC_APIKEY</code> still works) or, if that is not set, from the file
+<code>~/.cfscloudhpc/apikey</code> created by
 <a href="https://github.com/CFD-FEA-SERVICE/CloudHPC/tree/master/exampleAPI">cloudHPCexec</a>.</p>
 <h2 id="connect_your_ai_assistant">Connect your AI assistant<a class="headerlink" href="#connect_your_ai_assistant" title="Permanent link">#</a></h2>
 <p>There are two ways to connect:</p>
@@ -398,7 +401,7 @@ find the <code>cloudhpc-mcp</code> command, write its full path instead (see
 <span class="w">  </span><span class="nt">&quot;mcpServers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;cloudhpc&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cloudhpc-mcp&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;CLOUDHPC_APIKEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;your-api-key&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;CLOUDHPC_API_KEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;your-api-key&quot;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
@@ -406,7 +409,7 @@ find the <code>cloudhpc-mcp</code> command, write its full path instead (see
 <p>Restart Claude Desktop. The cloudHPC tools appear in the tools menu of a new
 conversation.</p>
 <h4 id="claude_code">Claude Code<a class="headerlink" href="#claude_code" title="Permanent link">#</a></h4>
-<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--scope<span class="w"> </span>user<span class="w"> </span>cloudhpc<span class="w"> </span>-e<span class="w"> </span><span class="nv">CLOUDHPC_APIKEY</span><span class="o">=</span>your-api-key<span class="w"> </span>--<span class="w"> </span>cloudhpc-mcp
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--scope<span class="w"> </span>user<span class="w"> </span>cloudhpc<span class="w"> </span>-e<span class="w"> </span><span class="nv">CLOUDHPC_API_KEY</span><span class="o">=</span>your-api-key<span class="w"> </span>--<span class="w"> </span>cloudhpc-mcp
 </code></pre></div>
 <p><code>--scope user</code> makes it available in every folder. Check it with <code>claude mcp list</code>
 or <code>/mcp</code> inside Claude Code.</p>
@@ -416,14 +419,14 @@ or <code>/mcp</code> inside Claude Code.</p>
 server</strong>, choose <strong>STDIO</strong>:</p>
 <ul>
 <li>Command: <code>cloudhpc-mcp</code></li>
-<li>Environment variable: <code>CLOUDHPC_APIKEY</code> = <code>your-api-key</code></li>
+<li>Environment variable: <code>CLOUDHPC_API_KEY</code> = <code>your-api-key</code></li>
 </ul>
 <p>The app shares its MCP configuration with Codex (<code>~/.codex/config.toml</code>, see
 below), so a server added in one is available in the other. Availability
 depends on app version and plan. The ChatGPT <strong>web</strong> app only supports remote
 connectors and cannot run this local server.</p>
 <h4 id="codex_cli">Codex CLI<a class="headerlink" href="#codex_cli" title="Permanent link">#</a></h4>
-<div class="highlight"><pre><span></span><code>codex<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>cloudhpc<span class="w"> </span>--env<span class="w"> </span><span class="nv">CLOUDHPC_APIKEY</span><span class="o">=</span>your-api-key<span class="w"> </span>--<span class="w"> </span>cloudhpc-mcp
+<div class="highlight"><pre><span></span><code>codex<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>cloudhpc<span class="w"> </span>--env<span class="w"> </span><span class="nv">CLOUDHPC_API_KEY</span><span class="o">=</span>your-api-key<span class="w"> </span>--<span class="w"> </span>cloudhpc-mcp
 </code></pre></div>
 <p>or edit <code>~/.codex/config.toml</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[mcp_servers.cloudhpc]</span>
@@ -431,25 +434,25 @@ connectors and cannot run this local server.</p>
 <span class="n">tool_timeout_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1900</span><span class="w">        </span><span class="c1"># wait_for_simulation can wait up to 30 minutes</span>
 
 <span class="k">[mcp_servers.cloudhpc.env]</span>
-<span class="n">CLOUDHPC_APIKEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;your-api-key&quot;</span>
+<span class="n">CLOUDHPC_API_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;your-api-key&quot;</span>
 </code></pre></div>
 <p>Check it with <code>codex mcp list</code>.</p>
 <h3 id="gemini">Gemini<a class="headerlink" href="#gemini" title="Permanent link">#</a></h3>
 <h4 id="gemini_cli">Gemini CLI<a class="headerlink" href="#gemini_cli" title="Permanent link">#</a></h4>
-<div class="highlight"><pre><span></span><code>gemini<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>-s<span class="w"> </span>user<span class="w"> </span>-e<span class="w"> </span><span class="nv">CLOUDHPC_APIKEY</span><span class="o">=</span>your-api-key<span class="w"> </span>cloudhpc<span class="w"> </span>cloudhpc-mcp
+<div class="highlight"><pre><span></span><code>gemini<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>-s<span class="w"> </span>user<span class="w"> </span>-e<span class="w"> </span><span class="nv">CLOUDHPC_API_KEY</span><span class="o">=</span>your-api-key<span class="w"> </span>cloudhpc<span class="w"> </span>cloudhpc-mcp
 </code></pre></div>
 <p>or edit <code>~/.gemini/settings.json</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;mcpServers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;cloudhpc&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cloudhpc-mcp&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;CLOUDHPC_APIKEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$CLOUDHPC_APIKEY&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;CLOUDHPC_API_KEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$CLOUDHPC_API_KEY&quot;</span><span class="w"> </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">&quot;timeout&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1900000</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><code>$CLOUDHPC_APIKEY</code> takes the key from your shell (<code>export CLOUDHPC_APIKEY=...</code>);
+<p><code>$CLOUDHPC_API_KEY</code> takes the key from your shell (<code>export CLOUDHPC_API_KEY=...</code>);
 <code>timeout</code> (milliseconds) lets <code>wait_for_simulation</code> wait up to 30 minutes.
 Check it with <code>/mcp</code> inside Gemini CLI.</p>
 <p>The Gemini desktop and web apps do not support custom MCP servers.</p>
@@ -466,7 +469,7 @@ Check it with <code>/mcp</code> inside Gemini CLI.</p>
 <span class="w">    </span><span class="nt">&quot;cloudhpc&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stdio&quot;</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cloudhpc-mcp&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;CLOUDHPC_APIKEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;${input:cloudhpc-key}&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;CLOUDHPC_API_KEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;${input:cloudhpc-key}&quot;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
@@ -481,7 +484,7 @@ Check it with <code>/mcp</code> inside Gemini CLI.</p>
 <span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;local&quot;</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cloudhpc-mcp&quot;</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;CLOUDHPC_APIKEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;your-api-key&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;CLOUDHPC_API_KEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;your-api-key&quot;</span><span class="w"> </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">&quot;tools&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;*&quot;</span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
@@ -491,7 +494,7 @@ Check it with <code>/mcp</code> inside Gemini CLI.</p>
 Windows does not support custom MCP servers.</p>
 <h3 id="other_mcp_clients">Other MCP clients<a class="headerlink" href="#other_mcp_clients" title="Permanent link">#</a></h3>
 <p>Configure a <strong>stdio</strong> server with command <code>cloudhpc-mcp</code> and the environment
-variable <code>CLOUDHPC_APIKEY</code>.</p>
+variable <code>CLOUDHPC_API_KEY</code>.</p>
 <h3 id="web_apps_hosted_endpoint">Web apps (hosted endpoint)<a class="headerlink" href="#web_apps_hosted_endpoint" title="Permanent link">#</a></h3>
 <p>Endpoint: <code>https://mcp.cloudhpc.cloud/mcp</code> (streamable HTTP). Two ways to
 authenticate:</p>
