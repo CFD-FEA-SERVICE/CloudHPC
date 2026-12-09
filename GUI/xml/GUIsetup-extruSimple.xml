@@ -113,7 +113,7 @@
 		</CFD>
 	</XMLFileDescription>
 	<cloudExecution>
-		<script>extruSimple</script>
+		<script>extruSimple-of14</script>
 		<ram>highcore</ram>
 		<regular>0</regular>
 		<download>OPENFOAM-solution.tar.gz</download>
