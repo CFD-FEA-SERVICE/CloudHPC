@@ -16,7 +16,7 @@ mounted twice by the same user (two rclone mounts would share the same VFS cache
 **Users:** download `cloudHPCstorage.zip` from the
 [releases](https://github.com/CFD-FEA-SERVICE/CloudHPC/releases/download/v0.1-alpha/cloudHPCstorage.zip)
 and follow [INSTALL.md](INSTALL.md). You also need your activation file
-`cfd-fea-service-cloud.json`: ask [info@cloudhpc.cloud](mailto:info@cloudhpc.cloud).
+`cfd-fea-service-cloud.json`: ask [support@cloudhpc.cloud](mailto:support@cloudhpc.cloud).
 
 ```
 cloudHPCstorage/

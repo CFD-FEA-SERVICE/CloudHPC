@@ -5,7 +5,7 @@ Access your cloudHPC storage as a local drive, directly from File Explorer (Wind
 ## Before you start
 
 - Download **[cloudHPCstorage.zip](https://github.com/CFD-FEA-SERVICE/CloudHPC/releases/download/v0.1-alpha/cloudHPCstorage.zip)** and extract it.
-- You need your key file **`cfd-fea-service-cloud.json`**. If you don't have it, write to [info@cloudhpc.cloud](mailto:info@cloudhpc.cloud?subject=cloudHPCstorage%20activation).
+- You need your key file **`cfd-fea-service-cloud.json`**. If you don't have it, write to [support@cloudhpc.cloud](mailto:support@cloudhpc.cloud?subject=cloudHPCstorage%20activation).
 
 > **Keep the key file private:** anyone who has it can access your storage.
 
@@ -68,7 +68,7 @@ bash uninstall.sh               # remove all
 
 | Problem | Solution |
 |---|---|
-| *"Google rejected the activation file"* | Your key has been disabled: ask [info@cloudhpc.cloud](mailto:info@cloudhpc.cloud) for a new one and run the installer again. |
+| *"Google rejected the activation file"* | Your key has been disabled: ask [support@cloudhpc.cloud](mailto:support@cloudhpc.cloud) for a new one and run the installer again. |
 | *"Activation file not found"* | Put `cfd-fea-service-cloud.json` in the same folder as the installer (Windows: or select it with **Browse...**). |
 | The drive does not appear or has a red X (Windows) | Wait 5 minutes: the drive reconnects by itself when the network comes back. If it does not, log out and log in again. The file `rclone.log` (below) tells why: lines with `LAUNCHER` show when the drive waited for the network or was restarted. |
 | `install.exe` blocked | Use `install.cmd` from the same folder. |

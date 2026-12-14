@@ -24,7 +24,7 @@ set -euo pipefail
 APP=cloudHPCstorage
 REMOTE=cloudHPCstorage
 KEY_NAME=cfd-fea-service-cloud.json
-SUPPORT=info@cloudhpc.cloud
+SUPPORT=support@cloudhpc.cloud
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ME="$(id -un)"
 CONF_ROOT="$HOME/.config/$APP"
