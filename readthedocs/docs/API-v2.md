@@ -60,14 +60,22 @@ Send the signal to the simulation with the following API call:
     PUT /simulation/stop/{id} -> Stop one by id
 
 ### DOWNLOAD RESULTS
-Files are downloaded from the storage with a single API call:
+Files are downloaded from the storage with a single API call, giving the path of the file:
 
-    GET /storage/download/{id} -> Download one by id
+    POST /storage/view-url-by-path -> Get download URL by path
 
-This API requires the id of the file to download. To find it, search the storage by file name and path with the following API call:
+The request body contains the path of the file in the storage, folder included:
 
-    POST /storage/view-by-path -> Get one
+    {
+      "path": "My_Folder/My_Sub_Folder/My_File.txt"
+    }
 
-The download API returns a URL from which the file can be downloaded, for example with wget:
+No id is needed, so there is no need to search the storage first.
 
-    wget DOWNLOAD_URL
+The API returns a temporary URL from which the file can be downloaded, for example with wget:
+
+    wget -O My_File.txt "DOWNLOAD_URL"
+
+Keep the URL in quotes: it contains characters (such as &) that the shell would otherwise interpret.
+The URL is valid for a limited time: request a new one if it has expired.
+If the file was generated a few moments ago, the URL may not be ready yet: wait a few seconds and repeat the call.
