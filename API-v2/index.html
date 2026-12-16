@@ -189,15 +189,21 @@
 <pre><code>PUT /simulation/stop/{id} -&gt; Stop one by id
 </code></pre>
 <h3 id="download_results">DOWNLOAD RESULTS<a class="headerlink" href="#download_results" title="Permanent link">#</a></h3>
-<p>Files are downloaded from the storage with a single API call:</p>
-<pre><code>GET /storage/download/{id} -&gt; Download one by id
+<p>Files are downloaded from the storage with a single API call, giving the path of the file:</p>
+<pre><code>POST /storage/view-url-by-path -&gt; Get download URL by path
 </code></pre>
-<p>This API requires the id of the file to download. To find it, search the storage by file name and path with the following API call:</p>
-<pre><code>POST /storage/view-by-path -&gt; Get one
+<p>The request body contains the path of the file in the storage, folder included:</p>
+<pre><code>{
+  "path": "My_Folder/My_Sub_Folder/My_File.txt"
+}
 </code></pre>
-<p>The download API returns a URL from which the file can be downloaded, for example with wget:</p>
-<pre><code>wget DOWNLOAD_URL
+<p>No id is needed, so there is no need to search the storage first.</p>
+<p>The API returns a temporary URL from which the file can be downloaded, for example with wget:</p>
+<pre><code>wget -O My_File.txt "DOWNLOAD_URL"
 </code></pre>
+<p>Keep the URL in quotes: it contains characters (such as &amp;) that the shell would otherwise interpret.
+The URL is valid for a limited time: request a new one if it has expired.
+If the file was generated a few moments ago, the URL may not be ready yet: wait a few seconds and repeat the call.</p>
               
             </div>
           </div><footer>
